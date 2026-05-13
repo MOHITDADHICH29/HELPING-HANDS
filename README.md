@@ -223,9 +223,4 @@ These stay on your machine or server only:
 - For production, always set **`NODE_ENV=production`** and HTTPS at the reverse proxy or host.
 
 
----
 
-## Further documentation
-
-- **`DEPLOY.md`** — Docker, cloud, Heroku, static-host limitations  
-- **`TECHNICAL_DOCUMENTATION.md`** — additional technical notes (if present in your tree)
