@@ -1,0 +1,51 @@
+.finder-main {
+  padding-bottom: 48px;
+}
+
+.finder-intro {
+  margin-bottom: 22px;
+}
+
+.finder-search {
+  margin-bottom: 24px;
+}
+
+.finder-search-grid {
+  display: grid;
+  gap: 18px;
+  align-items: end;
+}
+
+@media (min-width: 800px) {
+  .finder-search-grid {
+    grid-template-columns: 1fr 1fr 1fr;
+  }
+}
+
+.finder-search-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.finder-meta {
+  margin: 0;
+  font-size: 0.82rem;
+}
+
+.finder-empty {
+  margin-top: 16px;
+  text-align: center;
+  padding: 28px;
+}
+
+.hh-donor-card .blood-pill {
+  display: inline-block;
+  margin-bottom: 8px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.8rem;
+  background: rgba(251, 113, 133, 0.2);
+  color: #fecdd3;
+}

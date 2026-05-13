@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Electricity consumption analysis | Helping Hands</title>
+  <meta name="description" content="Track meter readings, estimate bills with slabs, calculate appliance costs, and understand your household electricity use." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/app.css" />
+  <link rel="stylesheet" href="/electricity/electricity.css" />
+</head>
+<body>
+  <a class="hh-skip" href="#main">Skip to tools</a>
+  <header class="hh-nav">
+    <div class="hh-nav__inner">
+      <a class="hh-brand" href="/">
+        <span class="hh-brand__mark" aria-hidden="true">HH</span>
+        <span class="hh-brand__text">
+          <span class="hh-brand__name">Helping Hands</span>
+          <span class="hh-brand__tag">Electricity hub</span>
+        </span>
+      </a>
+      <nav class="hh-nav__links" aria-label="Section">
+        <a href="/">Home</a>
+        <a href="/donor/public/index.html">Blood donor</a>
+        <a href="/blood-banks/">Blood banks</a>
+        <a href="/electricity/" class="is-active">Analysis</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="hh-main">
+    <section class="elec-hero">
+      <p class="hh-badge hh-badge--o" style="margin-bottom:10px">Working toolkit</p>
+      <h1 style="font-family:var(--font-display);font-size:clamp(1.75rem,4vw,2.35rem);margin:0 0 12px;letter-spacing:-0.02em">Electricity consumption analysis</h1>
+      <p class="hh-muted" style="max-width:65ch;margin:0">
+        Log cumulative meter readings, estimate your bill with <strong style="color:var(--text)">custom slabs</strong> or a <strong style="color:var(--text)">flat rate</strong>, model appliance costs, and see trends in your browser. Data stays on this device (localStorage) unless you export it.
+      </p>
+    </section>
+
+    <div class="elec-tabs" role="tablist" aria-label="Tool sections">
+      <button type="button" class="elec-tab is-active" data-tab="meter" role="tab" aria-selected="true">Meter &amp; trend</button>
+      <button type="button" class="elec-tab" data-tab="bill" role="tab" aria-selected="false">Bill estimator</button>
+      <button type="button" class="elec-tab" data-tab="appliances" role="tab" aria-selected="false">Appliance model</button>
+      <button type="button" class="elec-tab" data-tab="learn" role="tab" aria-selected="false">How to read your bill</button>
+    </div>
+
+    <section id="panel-meter" class="elec-panel is-active hh-card elec-meter-panel" role="tabpanel" aria-labelledby="tab-meter">
+      <div class="elec-meter-head">
+        <div>
+          <h2 class="elec-meter-title">Meter readings &amp; usage trend</h2>
+          <p class="elec-meter-lede hh-muted">Log each <strong style="color:var(--text)">cumulative kWh</strong> snapshot. We compute period use, daily averages, and a simple trend chart—stored only in this browser unless you export.</p>
+        </div>
+        <div class="elec-meter-pill" aria-hidden="true">
+          <span class="elec-meter-pill__n" id="meter-count-pill">0</span>
+          <span class="elec-meter-pill__t">readings</span>
+        </div>
+      </div>
+
+      <div class="elec-meter-input-card">
+        <div class="elec-meter-input-grid">
+          <div class="elec-field">
+            <label class="hh-label" for="reading-date">Reading date</label>
+            <input class="hh-input elec-input-accent" type="date" id="reading-date" />
+          </div>
+          <div class="elec-field">
+            <label class="hh-label" for="reading-value">Cumulative meter (kWh)</label>
+            <input class="hh-input elec-input-accent" type="number" id="reading-value" min="0" step="0.01" placeholder="e.g. 12458.3" />
+          </div>
+          <div class="elec-field elec-field--actions">
+            <span class="hh-label" style="opacity:0">Actions</span>
+            <button type="button" class="hh-btn hh-btn--primary elec-btn-wide" id="btn-add-reading">Add reading</button>
+          </div>
+        </div>
+        <div class="elec-toolbar elec-toolbar--sub">
+          <button type="button" class="hh-btn hh-btn--ghost" id="btn-clear-readings">Clear all</button>
+          <button type="button" class="hh-btn hh-btn--ghost" id="btn-export">Export JSON</button>
+          <label class="hh-btn hh-btn--ghost elec-file-btn">
+            Import
+            <input type="file" id="import-file" accept="application/json" class="hh-hidden" />
+          </label>
+        </div>
+        <p id="reading-error" class="elec-danger hh-hidden" role="alert"></p>
+      </div>
+
+      <div id="meter-empty" class="elec-meter-empty">
+        <div class="elec-meter-empty__icon" aria-hidden="true">⚡</div>
+        <p class="elec-meter-empty__title">No readings yet</p>
+        <p class="elec-meter-empty__text">Add your first cumulative kWh value above. After a second reading you will see period units, averages, and the trend chart.</p>
+      </div>
+
+      <div id="meter-content" class="elec-dash elec-meter-split hh-hidden">
+        <div class="elec-meter-col">
+          <div class="elec-col-head">
+            <h3 class="elec-col-title">History</h3>
+            <span class="elec-col-hint">Newest at bottom</span>
+          </div>
+          <div class="elec-table-shell">
+            <table class="elec-table" id="readings-table">
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Reading</th>
+                  <th>Δ kWh</th>
+                  <th>Days</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <p class="elec-footnote">Δ kWh = change since previous row. Sorting is always by date ascending.</p>
+        </div>
+        <div class="elec-meter-col">
+          <div class="elec-col-head">
+            <h3 class="elec-col-title">Usage trend</h3>
+            <span class="elec-col-hint">Per billing period</span>
+          </div>
+          <div class="elec-chart-card">
+            <div class="elec-chart-wrap">
+              <canvas id="usage-chart" aria-label="Bar chart of electricity units per period"></canvas>
+            </div>
+            <div class="elec-chart-legend" id="chart-legend"></div>
+          </div>
+          <div class="elec-stat-grid elec-stat-grid--meter" id="meter-stats"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="panel-bill" class="elec-panel hh-card" role="tabpanel" hidden>
+      <h2 style="margin-top:0;font-family:var(--font-display)">Bill estimator</h2>
+      <p class="hh-muted">Choose <strong style="color:var(--text)">flat rate</strong> (₹/kWh) or define <strong style="color:var(--text)">progressive slabs</strong>. Fixed charges and taxes are optional add-ons.</p>
+
+      <div class="hh-form-row hh-form-row--2" style="margin-top:20px">
+        <div>
+          <label class="hh-label" for="bill-units">Units to price (kWh)</label>
+          <input class="hh-input" type="number" id="bill-units" min="0" step="0.01" placeholder="From meter difference or monthly use" />
+        </div>
+        <div>
+          <label class="hh-label" for="bill-mode">Pricing mode</label>
+          <select class="hh-select" id="bill-mode">
+            <option value="flat">Flat ₹/kWh</option>
+            <option value="slab">Progressive slabs</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="flat-options" class="hh-form-row" style="margin-top:12px;max-width:320px">
+        <div>
+          <label class="hh-label" for="flat-rate">Energy charge (₹ per kWh)</label>
+          <input class="hh-input" type="number" id="flat-rate" min="0" step="0.01" value="7" />
+        </div>
+      </div>
+
+      <div id="slab-options" class="hh-hidden" style="margin-top:12px">
+        <p class="hh-muted" style="margin-top:0">Each slab: units <em>in this band</em> × rate. Bands are filled in order from zero.</p>
+        <div id="slab-rows"></div>
+        <button type="button" class="hh-btn hh-btn--ghost" id="btn-add-slab">+ Add slab</button>
+      </div>
+
+      <div class="hh-form-row hh-form-row--2" style="margin-top:20px">
+        <div>
+          <label class="hh-label" for="fixed-charges">Fixed charges (₹ / month)</label>
+          <input class="hh-input" type="number" id="fixed-charges" min="0" step="1" value="0" />
+        </div>
+        <div>
+          <label class="hh-label" for="tax-percent">Taxes &amp; levies (% on subtotal)</label>
+          <input class="hh-input" type="number" id="tax-percent" min="0" step="0.1" value="0" />
+        </div>
+      </div>
+      <button type="button" class="hh-btn hh-btn--primary" id="btn-calc-bill" style="margin-top:16px">Calculate bill</button>
+
+      <div id="bill-result" class="hh-card" style="margin-top:20px;background:var(--bg-2);display:none">
+        <h3 style="margin-top:0">Breakdown</h3>
+        <pre id="bill-breakdown" style="white-space:pre-wrap;font-size:0.85rem;color:var(--muted);margin:0"></pre>
+        <p style="margin:12px 0 0;font-family:var(--font-display);font-size:1.75rem;color:var(--accent)">Estimated total: <span id="bill-total">₹0</span></p>
+      </div>
+    </section>
+
+    <section id="panel-appliances" class="elec-panel hh-card" role="tabpanel" hidden>
+      <h2 style="margin-top:0;font-family:var(--font-display)">Appliance cost model</h2>
+      <p class="hh-muted">Rough monthly kWh and cost from nameplate wattage, hours of use per day, and quantity. Useful before buying an appliance or hunting “vampire” loads.</p>
+      <div class="hh-form-row" style="margin-top:16px;max-width:280px">
+        <div>
+          <label class="hh-label" for="appliance-tariff">Tariff for this model (₹/kWh)</label>
+          <input class="hh-input" type="number" id="appliance-tariff" min="0" step="0.01" value="7" />
+        </div>
+      </div>
+      <div id="appliance-rows" style="margin-top:8px"></div>
+      <div class="elec-toolbar">
+        <button type="button" class="hh-btn hh-btn--ghost" id="btn-add-appliance">+ Add appliance</button>
+        <button type="button" class="hh-btn hh-btn--primary" id="btn-recalc-appliances">Recalculate</button>
+      </div>
+      <div class="elec-stat-grid" style="margin-top:20px" id="appliance-totals"></div>
+      <p class="elec-mini">Assumes 30-day month. Actual duty cycles vary; treat as an order-of-magnitude guide.</p>
+    </section>
+
+    <section id="panel-learn" class="elec-panel elec-prose hh-card" role="tabpanel" hidden>
+      <h2 style="margin-top:0;font-family:var(--font-display)">How to read your electricity bill</h2>
+      <p>Every distribution company (discom) uses slightly different layouts, but most bills share the same building blocks. Understanding them helps you verify charges and spot sudden jumps in use.</p>
+
+      <h3>1. Supply &amp; consumer details</h3>
+      <p>Account number, consumer number, tariff category (domestic / commercial / LT / HT), sanctioned load (kW or kVA), and billing period dates. Tariff category controls which slab table applies.</p>
+
+      <h3>2. Metered consumption</h3>
+      <p><strong>Previous and present reading</strong> are snapshots of your cumulative energy register. <strong>Consumption</strong> = present − previous (adjusted if the meter was changed). On net-metering setups, import and export may be listed separately.</p>
+
+      <h3>3. Energy charges</h3>
+      <p>Usually the largest line item. May be <em>block</em> or <em>slab</em> based: the first hundred kWh at one rate, the next band at a higher rate, and so on. Our <strong>Bill estimator</strong> tab implements progressive slabs so you can mirror your tariff sheet.</p>
+
+      <h3>4. Fixed / demand charges</h3>
+      <p><strong>Fixed charge</strong> covers infrastructure regardless of how little you use. <strong>Demand charge</strong> (more common on commercial HT) relates to peak kVA drawn during the month.</p>
+
+      <h3>5. Duties, taxes, and subsidies</h3>
+      <p>Electricity duty, municipal charges, GST (where applicable), and government rebates appear near the total. A single percentage in our tool is a simplification—use your bill’s effective rate if you need an exact match.</p>
+
+      <h3>6. Power factor &amp; penalties</h3>
+      <p>Industrial and some commercial customers pay penalties if power factor drops below a threshold (often 0.9). Domestic consumers rarely see this, but inverter ACs and LED drivers still benefit from good PF internally.</p>
+
+      <div class="hh-callout" style="margin-top:24px">
+        <strong>Safety:</strong> never open a sealed meter enclosure. For odd jumps in consumption, turn off breakers systematically to isolate a faulty appliance—hire a licensed electrician for panel work.
+      </div>
+    </section>
+  </main>
+
+  <footer class="hh-footer">
+    <p class="hh-footer__note">Helping Hands · Electricity hub · Educational estimates only; confirm with your discom for billing disputes.</p>
+    <div class="hh-footer__contact">
+      <a href="tel:+917709825667">+91 77098 25667</a>
+      <span aria-hidden="true">·</span>
+      <a href="mailto:dadhichmohit16@gmail.com">dadhichmohit16@gmail.com</a>
+    </div>
+  </footer>
+
+  <script src="/electricity/electricity.js" defer></script>
+</body>
+</html>

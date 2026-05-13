@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Helping Hands — Blood donor directory &amp; electricity analysis</title>
+  <meta name="description" content="Find verified blood donors by area and blood group. Model electricity use, bills, and meter trends — all in one place." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/app.css" />
+  <style>
+    .home-hero {
+      position: relative;
+      padding: 36px 0 8px;
+    }
+    .home-hero::before {
+      content: "";
+      position: absolute;
+      inset: -60px 15% auto -25%;
+      height: 320px;
+      background: radial-gradient(ellipse 70% 55% at 40% 0%, rgba(251, 113, 133, 0.14), transparent 55%),
+        radial-gradient(ellipse 55% 45% at 85% 25%, rgba(56, 189, 248, 0.12), transparent 50%);
+      pointer-events: none;
+    }
+    .home-hero > * { position: relative; z-index: 1; }
+    .home-grid {
+      display: grid;
+      gap: 22px;
+      margin-top: 36px;
+    }
+    @media (min-width: 900px) {
+      .home-grid { grid-template-columns: 1fr 1fr; }
+    }
+    .home-card {
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border);
+      padding: 26px;
+      background: linear-gradient(155deg, var(--surface), var(--bg-2));
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      min-height: 280px;
+    }
+    .home-card--blood { border-top: 4px solid var(--blood); }
+    .home-card--elec { border-top: 4px solid var(--electric); }
+    .home-card h2 {
+      font-family: var(--font-display);
+      margin: 0 0 10px;
+      font-size: 1.45rem;
+    }
+    .home-card ul { margin: 0 0 20px; padding-left: 1.15rem; color: var(--muted); font-size: 0.95rem; }
+    .home-card li { margin: 6px 0; }
+    .home-actions { margin-top: auto; display: flex; flex-wrap: wrap; gap: 10px; }
+    .home-detail {
+      margin-top: 48px;
+      padding-top: 36px;
+      border-top: 1px solid var(--border);
+    }
+    .home-detail h2 { font-family: var(--font-display); font-size: 1.5rem; margin: 0 0 16px; }
+    .home-columns { display: grid; gap: 28px; }
+    @media (min-width: 800px) {
+      .home-columns { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <a class="hh-skip" href="#main">Skip to content</a>
+  <header class="hh-nav">
+    <div class="hh-nav__inner">
+      <a class="hh-brand" href="/">
+        <span class="hh-brand__mark" aria-hidden="true">HH</span>
+        <span class="hh-brand__text">
+          <span class="hh-brand__name">Helping Hands</span>
+          <span class="hh-brand__tag">Community utilities</span>
+        </span>
+      </a>
+      <nav class="hh-nav__links" aria-label="Primary">
+        <a href="/" class="is-active">Overview</a>
+        <a href="/donor/public/index.html">Donor directory</a>
+        <a href="/blood-banks/">Blood banks</a>
+        <a href="/donor/register">Donor registration</a>
+        <a href="/electricity/">Electricity hub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="hh-main">
+    <section class="home-hero">
+      <p class="hh-badge hh-badge--blood" style="margin-bottom:12px">Two focused programmes</p>
+      <h1 style="font-family:var(--font-display);font-size:clamp(1.85rem,4.2vw,2.6rem);margin:0 0 14px;letter-spacing:-0.03em;max-width:18ch">
+        Donors you can reach. Power you can understand.
+      </h1>
+      <p class="hh-muted" style="max-width:62ch;margin:0;font-size:1.05rem">
+        This site hosts only <strong style="color:var(--text)">blood donor discovery</strong> (with optional verified registration) and a full <strong style="color:var(--text)">electricity analysis workspace</strong> that runs in your browser. No clutter—just tools that are meant to be used under pressure.
+      </p>
+      <p class="hh-muted" style="margin-top:14px;font-size:0.95rem">
+        Contact: <a href="tel:+917709825667">+91 77098 25667</a> · <a href="mailto:dadhichmohit16@gmail.com">dadhichmohit16@gmail.com</a>
+      </p>
+    </section>
+
+    <div class="home-grid">
+      <article class="home-card home-card--blood">
+        <span class="hh-badge hh-badge--blood">Live directory</span>
+        <h2>Blood donor directory</h2>
+        <p class="hh-muted">Search the published donor list by <strong style="color:var(--text)">city</strong> and <strong style="color:var(--text)">blood group</strong>. Data is loaded from the project dataset; use it responsibly and only for donation coordination.</p>
+        <ul>
+          <li>Filter thousands of records instantly in the browser</li>
+          <li>Separate flow to <strong>register</strong> with ID upload and OCR checks</li>
+          <li>National <strong>blood bank</strong> list from your CSV (searchable)</li>
+        </ul>
+        <div class="home-actions">
+          <a class="hh-btn hh-btn--blood" href="/donor/public/index.html">Open directory</a>
+          <a class="hh-btn hh-btn--ghost" href="/blood-banks/">Blood bank registry</a>
+          <a class="hh-btn hh-btn--ghost" href="/donor/register">Register as donor</a>
+        </div>
+      </article>
+
+      <article class="home-card home-card--elec">
+        <span class="hh-badge hh-badge--o">Client-side tools</span>
+        <h2>Electricity analysis hub</h2>
+        <p class="hh-muted">Log cumulative meter readings, chart kWh per period, estimate bills with <strong style="color:var(--text)">slabs or flat tariffs</strong>, and model appliance loads. Your readings stay in <strong style="color:var(--text)">localStorage</strong> unless you export them.</p>
+        <ul>
+          <li>Progressive slab bill estimator with fixed + tax lines</li>
+          <li>Appliance wattage → monthly kWh and rupee cost</li>
+          <li>Written guide to how real discom bills are structured</li>
+        </ul>
+        <div class="home-actions">
+          <a class="hh-btn hh-btn--primary" href="/electricity/">Open electricity hub</a>
+        </div>
+      </article>
+    </div>
+
+    <section class="home-detail" id="how">
+      <h2>How the platform is organised</h2>
+      <div class="home-columns">
+        <div>
+          <h3 style="color:var(--blood);margin:0 0 8px;font-size:1.05rem">Blood programme</h3>
+          <p class="hh-muted">The <strong style="color:var(--text)">directory</strong> reads <code style="color:var(--accent)">donor/public/donors.json</code>. The <strong style="color:var(--text)">blood bank registry</strong> is built from <code style="color:var(--accent)">data/blood-banks.csv</code> into <code style="color:var(--accent)">public/data/blood-banks.json</code> (<code>npm run build:data</code>). <strong style="color:var(--text)">Registration</strong> saves to the same JSON file (no database server required).</p>
+          <p class="hh-muted" style="margin-top:12px">Always call donors through official channels; never share personal data publicly beyond what the donor has already published for outreach.</p>
+        </div>
+        <div>
+          <h3 style="color:var(--electric);margin:0 0 8px;font-size:1.05rem">Electricity programme</h3>
+          <p class="hh-muted">The hub is intentionally <strong style="color:var(--text)">self-contained JavaScript</strong> so it keeps working offline after the first load. Tune slab numbers to mirror your state tariff order, then compare the tool’s subtotal with your actual bill—use the percentage gap to spot fixed charges, rebates, or metering issues.</p>
+          <p class="hh-muted" style="margin-top:12px">CO₂ figures use an indicative grid factor (~0.82 kg/kWh) suitable for rough household footprints only.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="hh-footer">
+    <p class="hh-footer__note">Helping Hands · Donors, blood bank registry, electricity tools · For emergencies dial your local emergency number.</p>
+    <div class="hh-footer__contact">
+      <a href="tel:+917709825667">+91 77098 25667</a>
+      <span aria-hidden="true">·</span>
+      <a href="mailto:dadhichmohit16@gmail.com">dadhichmohit16@gmail.com</a>
+    </div>
+  </footer>
+</body>
+</html>

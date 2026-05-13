@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Blood bank directory (India) | Helping Hands</title>
+  <meta name="description" content="Search licensed blood banks across India from the national registry dataset." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/app.css" />
+  <link rel="stylesheet" href="/blood-banks/blood-banks.css" />
+</head>
+<body>
+  <a class="hh-skip" href="#main">Skip to search</a>
+  <header class="hh-nav">
+    <div class="hh-nav__inner">
+      <a class="hh-brand" href="/">
+        <span class="hh-brand__mark" aria-hidden="true">HH</span>
+        <span class="hh-brand__text">
+          <span class="hh-brand__name">Helping Hands</span>
+          <span class="hh-brand__tag">Blood bank directory</span>
+        </span>
+      </a>
+      <nav class="hh-nav__links" aria-label="Primary">
+        <a href="/">Home</a>
+        <a href="/donor/public/index.html">Donors</a>
+        <a href="/blood-banks/" class="is-active">Blood banks</a>
+        <a href="/electricity/">Electricity</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="hh-main bb-main">
+    <section class="bb-hero">
+      <p class="hh-badge hh-badge--blood" style="margin-bottom:10px">From your dataset</p>
+      <h1 class="bb-title">India blood bank registry</h1>
+      <p class="bb-lede hh-muted">
+        Loaded from <code class="bb-code">public/data/blood-banks.json</code> (built from <code class="bb-code">data/blood-banks.csv</code>). Filter by state, district, and city, or search by name. Showing up to <strong style="color:var(--text)">80</strong> matches—narrow filters if the list is full.
+      </p>
+    </section>
+
+    <section class="hh-card bb-filters" aria-label="Search filters">
+      <div class="bb-filter-grid">
+        <div>
+          <label class="hh-label" for="bb-state">State</label>
+          <select class="hh-select" id="bb-state"><option value="">All states</option></select>
+        </div>
+        <div>
+          <label class="hh-label" for="bb-district">District</label>
+          <select class="hh-select" id="bb-district"><option value="">All districts</option></select>
+        </div>
+        <div>
+          <label class="hh-label" for="bb-city">City</label>
+          <select class="hh-select" id="bb-city"><option value="">All cities</option></select>
+        </div>
+        <div class="bb-filter-span2">
+          <label class="hh-label" for="bb-q">Search name or address</label>
+          <input class="hh-input" type="search" id="bb-q" placeholder="e.g. Red Cross, Indore…" autocomplete="off" />
+        </div>
+      </div>
+      <p id="bb-meta" class="bb-meta" aria-live="polite">Loading registry…</p>
+    </section>
+
+    <div id="bb-results" class="bb-results"></div>
+  </main>
+
+  <footer class="hh-footer">
+    <p class="hh-footer__note">Helping Hands · Registry data is informational—call ahead before visiting a blood bank.</p>
+    <div class="hh-footer__contact">
+      <a href="tel:+917709825667">+91 77098 25667</a>
+      <span aria-hidden="true">·</span>
+      <a href="mailto:dadhichmohit16@gmail.com">dadhichmohit16@gmail.com</a>
+    </div>
+  </footer>
+
+  <script src="/blood-banks/blood-banks.js" defer></script>
+</body>
+</html>

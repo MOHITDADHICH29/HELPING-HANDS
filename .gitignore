@@ -1,0 +1,17 @@
+node_modules/
+.env
+.env.*
+!.env.example
+npm-debug.log*
+.DS_Store
+
+# Local / sensitive data — do not publish
+users.json
+donor/public/donors.json
+donor/public/uploads/*
+!donor/public/uploads/.gitkeep
+
+# Legacy / large / not part of the app
+*.db
+eng.traineddata
+learnmore/

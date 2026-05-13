@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blood donor registration | Helping Hands</title>
+  <meta name="description" content="Register as a blood donor. Your details are saved to the public donor list after validation." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/app.css" />
+  <link rel="stylesheet" href="/assets/register.css" />
+</head>
+<body class="register-body">
+  <a class="hh-skip" href="#register-form">Skip to form</a>
+  <header class="hh-nav">
+    <div class="hh-nav__inner">
+      <a class="hh-brand" href="/">
+        <span class="hh-brand__mark" aria-hidden="true">HH</span>
+        <span class="hh-brand__text">
+          <span class="hh-brand__name">Helping Hands</span>
+          <span class="hh-brand__tag">Donor registration</span>
+        </span>
+      </a>
+      <nav class="hh-nav__links" aria-label="Primary">
+        <a href="/">Home</a>
+        <a href="/donor/public/index.html">Directory</a>
+        <a href="/donor/register" class="is-active">Register</a>
+        <a href="/blood-banks/">Blood banks</a>
+        <a href="/electricity/">Electricity</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="register-hero">
+    <div class="register-hero__inner">
+      <p class="register-hero__eyebrow">Join the directory</p>
+      <h1 class="register-hero__title">Blood donor registration</h1>
+      <p class="register-hero__lede">
+        Fill the form and upload a clear photo of your ID. We validate your details and append you to <code>donor/public/donors.json</code> so you appear in the public directory immediately—no database setup required.
+      </p>
+      <p class="register-hero__lede" style="margin-top:12px;font-size:0.95rem">
+        Questions? Call <a href="tel:+917709825667">+91 77098 25667</a> or email <a href="mailto:dadhichmohit16@gmail.com">dadhichmohit16@gmail.com</a>.
+      </p>
+    </div>
+  </div>
+
+  <main class="hh-main register-layout">
+    <div id="flash" class="register-notice hh-hidden" role="alert"></div>
+
+    <div id="reg-summary" class="reg-summary hh-hidden" aria-live="polite">
+      <div class="reg-summary__icon" aria-hidden="true">✓</div>
+      <div class="reg-summary__body">
+        <h2 class="reg-summary__title">You are on the list</h2>
+        <p class="reg-summary__intro">Here is what we saved. You can confirm it in the directory search.</p>
+        <div class="reg-summary__grid" id="reg-summary-rows"></div>
+        <div class="reg-summary__actions">
+          <a class="hh-btn hh-btn--blood" href="/donor/public/index.html">Open donor directory</a>
+          <a class="hh-btn hh-btn--ghost" href="/donor/register">Register another person</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="register-grid" id="register-form">
+      <aside class="register-aside hh-card">
+        <h2 class="register-aside__title">Before you start</h2>
+        <ol class="register-steps register-steps--compact">
+          <li>Use a clear JPEG or PNG of your ID (max 5 MB).</li>
+          <li><strong>Date of birth</strong> must be real: you must be <strong>18 or older</strong> (picker uses your device date).</li>
+          <li>Mobile: 10 digits, Indian numbers starting with 6–9.</li>
+        </ol>
+        <p class="register-aside__note">Need help? <a href="tel:+917709825667">Call us</a> or email <a href="mailto:dadhichmohit16@gmail.com">dadhichmohit16@gmail.com</a>.</p>
+      </aside>
+
+      <div class="hh-card register-form-card">
+        <h2 class="register-form-card__title">Your details</h2>
+        <form id="donor-form" action="/donor/register" method="post" enctype="multipart/form-data">
+          <fieldset class="register-fieldset">
+            <legend class="register-legend">Identity</legend>
+            <div class="hh-form-row hh-form-row--2">
+              <div>
+                <label class="hh-label" for="name">Name (as on ID) *</label>
+                <input class="hh-input" type="text" id="name" name="Name" required autocomplete="name" placeholder="Letters and spaces only" />
+              </div>
+              <div>
+                <label class="hh-label" for="bloodGroup">Blood group *</label>
+                <select class="hh-select" id="bloodGroup" name="Blood Group" required>
+                  <option value="">Select</option>
+                  <option value="O+">O+</option>
+                  <option value="O-">O-</option>
+                  <option value="A+">A+</option>
+                  <option value="A-">A-</option>
+                  <option value="B+">B+</option>
+                  <option value="B-">B-</option>
+                  <option value="AB+">AB+</option>
+                  <option value="AB-">AB-</option>
+                </select>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset class="register-fieldset">
+            <legend class="register-legend">Contact &amp; location</legend>
+            <div class="hh-form-row hh-form-row--2">
+              <div>
+                <label class="hh-label" for="phone">Mobile number *</label>
+                <input class="hh-input" type="tel" id="phone" name="Mobile Number" required inputmode="numeric" maxlength="10" pattern="[6-9][0-9]{9}" autocomplete="tel" placeholder="10-digit number" />
+              </div>
+              <div>
+                <label class="hh-label" for="state">State *</label>
+                <input class="hh-input" type="text" id="state" name="State" value="Maharashtra" readonly required />
+              </div>
+            </div>
+            <div class="hh-form-row hh-form-row--2" style="margin-top:16px">
+              <div>
+                <label class="hh-label" for="district">District *</label>
+                <input class="hh-input" type="text" id="district" name="District" value="Thane" readonly required />
+              </div>
+              <div>
+                <label class="hh-label" for="city">City *</label>
+                <select class="hh-select" id="city" name="City" required>
+                  <option value="">Select city</option>
+                  <option value="Ambarnath">Ambarnath</option>
+                  <option value="Thane">Thane</option>
+                  <option value="Bandra">Bandra</option>
+                  <option value="Andheri">Andheri</option>
+                  <option value="Dadar">Dadar</option>
+                  <option value="Powai">Powai</option>
+                </select>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset class="register-fieldset">
+            <legend class="register-legend">ID document</legend>
+            <div>
+              <label class="hh-label" for="dob">Date of birth * (must be 18+)</label>
+              <input class="hh-input" type="date" id="dob" name="dob" required style="max-width:280px" min="1900-01-01" />
+              <p class="register-help">Pick your real birth date. Future dates are not allowed.</p>
+            </div>
+            <div style="margin-top:16px">
+              <label class="hh-label" for="idImage">ID image *</label>
+              <div class="register-file-wrap">
+                <input class="register-file-input" type="file" id="idImage" name="idImage" accept="image/*" required />
+              </div>
+              <p class="register-help">JPEG/PNG, max 5 MB.</p>
+              <img id="preview" class="register-preview" alt="ID preview" />
+            </div>
+          </fieldset>
+
+          <div class="register-submit">
+            <button type="submit" class="hh-btn hh-btn--blood register-submit-btn">Submit registration</button>
+            <p class="register-submit-hint">By submitting you confirm the details are accurate and consent to listing for blood donation outreach.</p>
+          </div>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <footer class="hh-footer">
+    <p class="hh-footer__note">Helping Hands Community — blood donor registration.</p>
+    <div class="hh-footer__contact">
+      <a href="tel:+917709825667">+91 77098 25667</a>
+      <span aria-hidden="true">·</span>
+      <a href="mailto:dadhichmohit16@gmail.com">dadhichmohit16@gmail.com</a>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var KEY = 'hh_reg_draft_v1';
+      var form = document.getElementById('donor-form');
+      var dobEl = document.getElementById('dob');
+      var flash = document.getElementById('flash');
+      var summary = document.getElementById('reg-summary');
+      var summaryRows = document.getElementById('reg-summary-rows');
+      var grid = document.querySelector('.register-grid');
+      var params = new URLSearchParams(window.location.search);
+
+      var today = new Date();
+      var iso = function (d) {
+        var y = d.getFullYear();
+        var m = String(d.getMonth() + 1).padStart(2, '0');
+        var day = String(d.getDate()).padStart(2, '0');
+        return y + '-' + m + '-' + day;
+      };
+      dobEl.max = iso(today);
+      var age18 = new Date(today.getFullYear() - 18, today.getMonth(), today.getDate());
+      dobEl.max = iso(age18);
+
+      function showFlash(ok, text) {
+        flash.textContent = text;
+        flash.className = 'register-notice ' + (ok ? 'register-notice--ok' : 'register-notice--err');
+        flash.classList.remove('hh-hidden');
+      }
+
+      if (params.has('success')) {
+        showFlash(true, params.get('success'));
+        history.replaceState({}, '', '/donor/register');
+        var raw = sessionStorage.getItem(KEY);
+        if (raw) {
+          try {
+            var d = JSON.parse(raw);
+            summaryRows.innerHTML =
+              '<div class="reg-row"><span class="reg-k">Name</span><span class="reg-v">' +
+              escapeHtml(d.Name) +
+              '</span></div><div class="reg-row"><span class="reg-k">Blood group</span><span class="reg-v">' +
+              escapeHtml(d['Blood Group']) +
+              '</span></div><div class="reg-row"><span class="reg-k">Date of birth</span><span class="reg-v">' +
+              escapeHtml(d.dob || '—') +
+              '</span></div><div class="reg-row"><span class="reg-k">Mobile</span><span class="reg-v">' +
+              escapeHtml(String(d['Mobile Number'])) +
+              '</span></div><div class="reg-row"><span class="reg-k">City</span><span class="reg-v">' +
+              escapeHtml(d.City) +
+              '</span></div><div class="reg-row"><span class="reg-k">District</span><span class="reg-v">' +
+              escapeHtml(d.District) +
+              '</span></div><div class="reg-row"><span class="reg-k">State</span><span class="reg-v">' +
+              escapeHtml(d.State) +
+              '</span></div>';
+            summary.classList.remove('hh-hidden');
+            if (grid) grid.classList.add('hh-hidden');
+          } catch (e) {}
+          sessionStorage.removeItem(KEY);
+        }
+      } else if (params.has('error')) {
+        showFlash(false, params.get('error'));
+        history.replaceState({}, '', '/donor/register');
+      }
+
+      function escapeHtml(s) {
+        return String(s)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      form.addEventListener('submit', function () {
+        var draft = {
+          Name: document.getElementById('name').value.trim(),
+          'Blood Group': document.getElementById('bloodGroup').value,
+          dob: document.getElementById('dob').value,
+          'Mobile Number': document.getElementById('phone').value.trim(),
+          City: document.getElementById('city').value,
+          District: document.getElementById('district').value,
+          State: document.getElementById('state').value
+        };
+        sessionStorage.setItem(KEY, JSON.stringify(draft));
+      });
+
+      var file = document.getElementById('idImage');
+      var prev = document.getElementById('preview');
+      file.addEventListener('change', function () {
+        var f = file.files && file.files[0];
+        if (!f) {
+          prev.classList.remove('is-visible');
+          return;
+        }
+        var reader = new FileReader();
+        reader.onload = function (e) {
+          prev.src = e.target.result;
+          prev.classList.add('is-visible');
+        };
+        reader.readAsDataURL(f);
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blood donor directory | Helping Hands</title>
+  <meta name="description" content="Search blood donors by city and blood group across the published Helping Hands dataset." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/app.css" />
+  <link rel="stylesheet" href="/donor/public/finder.css" />
+</head>
+<body>
+  <a class="hh-skip" href="#main">Skip to search</a>
+  <header class="hh-nav">
+    <div class="hh-nav__inner">
+      <a class="hh-brand" href="/">
+        <span class="hh-brand__mark" aria-hidden="true">HH</span>
+        <span class="hh-brand__text">
+          <span class="hh-brand__name">Helping Hands</span>
+          <span class="hh-brand__tag">Blood donor directory</span>
+        </span>
+      </a>
+      <nav class="hh-nav__links" aria-label="Primary">
+        <a href="/">Home</a>
+        <a href="/donor/public/index.html" class="is-active">Directory</a>
+        <a href="/donor/register">Register</a>
+        <a href="/blood-banks/">Blood banks</a>
+        <a href="/electricity/">Electricity</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="hh-main finder-main">
+    <section class="finder-intro">
+      <h1 style="font-family:var(--font-display);font-size:clamp(1.6rem,3.5vw,2.1rem);margin:0 0 10px">Find a donor</h1>
+      <p class="hh-muted" style="max-width:70ch;margin:0 0 8px">
+        Choose a <strong style="color:var(--text)">city</strong> (from the live dataset) and optional <strong style="color:var(--text)">blood group</strong>, then search. Phone numbers are shown for coordination only—respect privacy and consent.
+      </p>
+      <p class="hh-muted" style="max-width:70ch;margin:0;font-size:0.9rem">
+        Contact: <a href="tel:+917709825667">+91 77098 25667</a> · <a href="mailto:dadhichmohit16@gmail.com">dadhichmohit16@gmail.com</a>
+      </p>
+    </section>
+
+    <section class="hh-card finder-search">
+      <div class="finder-search-grid">
+        <div>
+          <label class="hh-label" for="district">City / town</label>
+          <select class="hh-select" id="district">
+            <option value="">All cities in dataset</option>
+          </select>
+        </div>
+        <div>
+          <label class="hh-label" for="blood-type">Blood group</label>
+          <select class="hh-select" id="blood-type">
+            <option value="">All groups</option>
+            <option value="A+">A+</option>
+            <option value="A-">A-</option>
+            <option value="B+">B+</option>
+            <option value="B-">B-</option>
+            <option value="AB+">AB+</option>
+            <option value="AB-">AB-</option>
+            <option value="O+">O+</option>
+            <option value="O-">O-</option>
+          </select>
+        </div>
+        <div class="finder-search-actions">
+          <button type="button" class="hh-btn hh-btn--blood" id="search-btn">Search donors</button>
+          <p class="finder-meta hh-muted" id="dataset-meta" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+
+    <div id="results" class="hh-results" role="region" aria-label="Search results"></div>
+    <div id="no-results" class="hh-card hh-hidden finder-empty" role="status">
+      <p style="margin:0" class="hh-muted">No donors match those filters. Try widening city or blood group.</p>
+    </div>
+  </main>
+
+  <footer class="hh-footer">
+    <p class="hh-footer__note">Helping Hands · Directory data is informational—verify availability before travel.</p>
+    <div class="hh-footer__contact">
+      <a href="tel:+917709825667">+91 77098 25667</a>
+      <span aria-hidden="true">·</span>
+      <a href="mailto:dadhichmohit16@gmail.com">dadhichmohit16@gmail.com</a>
+    </div>
+  </footer>
+
+  <script src="/donor/public/script.js" defer></script>
+</body>
+</html>
